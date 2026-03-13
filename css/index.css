@@ -36,26 +36,26 @@ z-index: -1;
 }
 
 .player{
-  color: #ddd;
-  position: relative;
-  z-index: 2;
-  width: 320px;
-  padding: 20px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 10px 300px rgba(0,0,0,0.5);
+width: 90%;
+max-width: 350px;
+padding: 25px;
+border-radius: 20px;
+background: rgba(20,20,20,0.8);
+backdrop-filter: blur(10px);
+text-align: center;
+color: white;
 }
 
 .cover img{
-  width: 100%;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  animation: girar 50s linear infinite;
-  animation-play-state: paused;
-  transition: trnasform 0.5s ease;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
 .cover img.playing{
-  animation-play-state: running;
+animation: girar 8s linear infinite;
 }
 
 @keyframes girar{
@@ -63,7 +63,7 @@ z-index: -1;
     transform: rotate(0deg);
   }
   to{
-    transform: rotate(3606deg);
+    transform: rotate(360deg);
   }
 }
 .music-info h2{
@@ -81,6 +81,7 @@ z-index: -1;
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
 }
 
 .progress-bar{
@@ -107,14 +108,14 @@ z-index: -1;
 }
 
 .controls button{
-background:#ddd;
-border:none;
-font-size:15px;
-width:45px;
-height:45px;
-border-radius:50%;
+width: 55px;
+height: 55px;
+border-radius: 50%;
+border: none;
+font-size: 20px;
+background: #222;
+color: white;
 cursor: pointer;
-transition:0.3s;
 }
 
 .controls button:hover{
@@ -124,4 +125,22 @@ background: #1db954;
 .play{
   font-size:22px;
   background:#1db954;
+}
+
+@media (max-width: 480px){
+  .player{
+padding: 20px;
+  }
+  .cover img{
+    width: 150px;
+    height: 150px;
+  }
+  .controls button{
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+  .music-info h2{
+    font-size: 18px;
+  }
 }

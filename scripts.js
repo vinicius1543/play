@@ -8,16 +8,19 @@ const cover = document.querySelector(".cover img");
 const nextBtn = document.querySelector(".controls button:last-child");
 const prevBtn = document.querySelector(".controls button:first-child");
 
-prevBtn.addEventListener("click", () =>{
+prevBtn.addEventListener("click", () => {
 
   songIndex--;
 
   if(songIndex < 0){
     songIndex = songs.length -1;
   }
+
   loadSong(songs[songIndex]);
   audio.play();
+
   playBtn.innerHTML = "⏸";
+  cover.classList.add("playing");
   playing = true;
 });
 
@@ -34,7 +37,9 @@ audio.addEventListener("ended", () => {
   playing = true;
 });
 
+
 nextBtn.addEventListener("click", () => {
+
   songIndex++;
 
   if(songIndex >= songs.length){
@@ -43,13 +48,15 @@ nextBtn.addEventListener("click", () => {
 
   loadSong(songs[songIndex]);
   audio.play();
+
   playBtn.innerHTML = "⏸";
+  cover.classList.add("playing");
   playing = true;
 });
-
 let playing = false;
 
 // PLAY / PAUSE
+
 playBtn.addEventListener("click", () => {
 
 
@@ -60,9 +67,10 @@ playBtn.addEventListener("click", () => {
     playing = false;
   }else{
     audio.play();
-    playBtn.innerHTML = "⏸";
+    playBtn.innerHTML = "⏸";  
+    cover.classList.add("playing"); // ← ISSO ativa a rotação
     playing = true;
-  }
+    }
 
 });
 
