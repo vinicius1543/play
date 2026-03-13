@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musica do Vinícius</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <div class="player">
+
+    <div class="cover">
+    <img src="img/full_Boris-brejcha-br.jpg" alt="DJ">
+    </div>
+
+    <div class="music-info">
+      <h2>BORIS BREJCHA</h2>
+      <p>LEVEL ONE</p>
+    </div>
+
+    <div class="progress-container" id="progressContainer">
+    
+      <span id="currentTime">0:00</span>
+
+    <div class="progress-bar">
+      <div class="progress"id="progress"></div>
+    </div>
+
+    <span id="duration">0:00</span>
+    </div>
+    
+    <div class="controls">
+      <button>⏮</button>
+      <button class="play"id="playBtn">▶</button>
+      <button>⏭</button>
+    </div>
+
+    <audio id="audio">
+      <source src="music/Level One_spotdown.org.mp3" type="audio/mpeg">
+    </audio>  
+
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
